@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | CodeAlpha Shoppy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement-bar">
+    ✨ Welcome to CodeAlpha Shoppy | Discover Something Amazing Today!
+</div>
+
+    <header>
+        <h1>CodeAlpha Shoppy</h1>
+        
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+</nav>
+
+    </header>
+
+   
+
+<section class="products-hero">
+
+    <div class="hero-content">
+        <span class="hero-tag">✦ WELCOME TO CODEALPHA SHOPPY</span>
+
+        <h2>
+            Discover Your Style.
+            <span>Shop Your Favorites.</span>
+        </h2>
+
+        <p>
+            Explore quality products, exclusive deals and everyday
+            essentials — all in one place. Your next favorite find
+            is just a click away!
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#product-list" class="shop-now-btn">
+                Explore Collection <span>→</span>
+            </a>
+            <span class="hero-note">A little something for everyone.</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-circle"></div>
+
+        <div class="hero-decoration">
+            <span>YOUR STYLE</span>
+            <h3>YOUR<br>CHOICE.</h3>
+            <p>SHOP • LOVE • REPEAT</p>
+        </div>
+
+        <div class="hero-offer">
+            <strong>10%</strong>
+            <span>OFF</span>
+            <small>ON YOUR SHOPPING</small>
+        </div>
+    </div>
+
+</section>
+<div class="search-container">
+    <input
+        type="text"
+        id="search"
+        oninput="searchProducts()"
+        placeholder=" Search for your favorite products..."
+    >
+</div>
+<div class="category-buttons">
+    <button onclick="filterCategory('all')" class="active">All</button>
+    <button onclick="filterCategory('electronics')">Electronics</button>
+    <button onclick="filterCategory('fashion')">Fashion</button>
+    <button onclick="filterCategory('accessories')">Accessories</button>
+    <button onclick="filterCategory('jewelry')">Jewelry</button>
+    <button onclick="filterCategory('home')">Home & Living</button>
+</div>
+
+<section class="offer-strip">
+    <div>
+        <span class="offer-label">SPECIAL OFFER</span>
+        <h2>Something Special Is Waiting For You!</h2>
+        <p>Enjoy 10% OFF on your shopping today.</p>
+    </div>
+    <div class="offer-highlight">
+        <span>10%</span>
+        <small>OFF</small>
+    </div>
+</section>
+
+<div class="collection-heading">
+    <span>HANDPICKED FOR YOU</span>
+    <h2>Explore Our Collection</h2>
+    <p>Find the perfect products to match your lifestyle.</p>
+    <div class="heading-divider"></div>
+</div>
+
+         <div class="products" id="product-list">
+
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+
+<button
+    class="wishlist-heart"
+    type="button"
+    data-product="Wireless Headphones"
+    onclick="toggleWishlist(this, 'Wireless Headphones')">
+    ♡
+</button>
+
+                <h3>Wireless Headphones</h3>
+                <p>Price: ₹1,499</p>
+
+<p class="product-discount">10% OFF</p>
+
+                <button onclick="addToCart('Wireless Headphones', 1499)">
+    Add to Cart
+</button>
+
+<button onclick="viewDetails(
+    'Wireless Headphones',
+    1499,
+    'High-quality wireless headphones with clear sound.',
+    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'
+)">
+    View Details
+</button>
+
+            </div>
+
+            <div class="card" data-category="electronics">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+                <button class="wishlist-heart"
+    type="button"
+    data-product="Smart Watch"
+    onclick="toggleWishlist(this, 'Smart Watch')">
+    ♡
+</button>
+                <h3>Smart Watch</h3>
+                <p>Price: ₹2,499</p>
+
+<p class="product-discount">10% OFF</p>
+
+                <button onclick="addToCart('Smart Watch', 2499)">
+    Add to Cart
+</button>
+
+<button onclick="viewDetails(
+    'Smart Watch',
+    2499,
+    'A stylish smart watch with useful everyday features.',
+    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'
+)">
+    View Details
+</button>
+
+            </div>
+
+            <div class="card" data-category="fashion">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+                <button class="wishlist-heart"
+    type="button"
+    data-product="Sports Shoes"
+    onclick="toggleWishlist(this, 'Sports Shoes')">
+    ♡
+</button>
+                <h3>Sports Shoes</h3>
+                <p>Price: ₹1,999</p>
+
+<p class="product-discount">10% OFF</p>
+
+                <button onclick="addToCart('Sports Shoes', 1999)">
+    Add to Cart
+</button>
+
+<button onclick="viewDetails(
+    'Sports Shoes',
+    1999,
+    'Comfortable and stylish sports shoes, perfect for everyday activities.',
+    'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500'
+)">
+    View Details
+</button>
+
+            </div>
+
+<!-- Product 7 -->
+<div class="card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500" alt="Camera">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Digital Camera"
+    onclick="toggleWishlist(this, 'Digital Camera')">
+    ♡
+</button>
+    <h3>Digital Camera</h3>
+    <p>Price: ₹8,999</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Digital Camera', 8999)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Digital Camera',
+    8999,
+    'Capture beautiful memories with this digital camera.',
+    'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+
+<div class="card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Laptop"
+    onclick="toggleWishlist(this, 'Laptop')">
+    ♡
+</button>
+    <h3>Laptop</h3>
+    <p>Price: ₹45,999</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Laptop', 45999)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Laptop',
+    45999,
+    'A powerful laptop suitable for productivity, learning and everyday tasks.',
+    'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Smart Phone"
+    onclick="toggleWishlist(this, 'Smart Phone')">
+    ♡
+</button>
+    <h3>Smartphone</h3>
+    <p>Price: ₹18,999</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Smartphone', 18999)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Smartphone',
+    18999,
+    'A modern smartphone with a stylish design and useful everyday features.',
+    'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500" alt="Speaker">
+   <button class="wishlist-heart"
+    type="button"
+    data-product="Bluetooth Speaker"
+    onclick="toggleWishlist(this, 'Bluetooth Speaker')">
+    ♡
+</button>
+    <h3>Bluetooth Speaker</h3>
+    <p>Price: ₹2,499</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Bluetooth Speaker', 2499)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Bluetooth Speaker',
+    2499,
+    'Enjoy clear audio and powerful sound with this portable Bluetooth speaker.',
+    'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=500" alt="Mouse">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Wireless Mouse"
+    onclick="toggleWishlist(this, 'Wireless Mouse')">
+    ♡
+</button>
+    <h3>Wireless Mouse</h3>
+    <p>Price: ₹799</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Wireless Mouse', 799)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Wireless Mouse',
+    799,
+    'A comfortable wireless mouse designed for smooth and easy navigation.',
+    'https://images.unsplash.com/photo-1527814050087-3793815479db?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Backpack">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Backpack"
+    onclick="toggleWishlist(this, 'Backpack')">
+    ♡
+</button>
+    <h3>Backpack</h3>
+    <p>Price: ₹1,499</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Backpack', 1499)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Backpack',
+    1499,
+    'A spacious and stylish backpack, perfect for college, travel and everyday use.',
+    'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500" alt="Sunglasses">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Sunglasses"
+    onclick="toggleWishlist(this, 'Sunglasses')">
+    ♡
+</button>
+    <h3>Sunglasses</h3>
+    <p>Price: ₹999</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Sunglasses', 999)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Sunglasses',
+    999,
+    'Stylish sunglasses designed to complement your everyday look.',
+    'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="home">
+    <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500" alt="Coffee Mug">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Coffee Mug"
+    onclick="toggleWishlist(this, 'Coffee Mug')">
+    ♡
+</button>
+    <h3>Coffee Mug</h3>
+    <p>Price: ₹399</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Coffee Mug', 399)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Coffee Mug',
+    399,
+    'A stylish coffee mug, perfect for enjoying your favourite hot beverages.',
+    'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="home">
+    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500" alt="Table Lamp">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Table Lamp"
+    onclick="toggleWishlist(this, 'Table Lamp')">
+    ♡
+</button>
+    <h3>Table Lamp</h3>
+    <p>Price: ₹1,299</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Table Lamp', 1299)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Table Lamp',
+    1299,
+    'A beautiful and elegant table lamp to brighten your study or living space.',
+    'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<div class="card" data-category="electronics">
+    <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500" alt="Tablet">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Tablet"
+    onclick="toggleWishlist(this, 'Tablet')">
+    ♡
+</button>
+    <h3>Tablet</h3>
+    <p>Price: ₹15,999</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Tablet', 15999)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Tablet',
+    15999,
+    'A versatile tablet for browsing, reading, entertainment and everyday productivity.',
+    'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Jewelry 1 -->
+<div class="card" data-category="jewelry">
+    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500"
+         alt="Golden Earrings">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Silver Earring"
+    onclick="toggleWishlist(this, 'Silver Earring')">
+    ♡
+</button>
+         <h3>Silver Earrings</h3>
+    <p>Price: ₹899</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Golden Earrings', 899)">
+        Add to Cart
+    </button>
+
+<button onclick="viewDetails(
+    'Silver Earrings',
+    899,
+    'Elegant silver earrings that add a beautiful touch to your everyday and special occasion outfits.',
+    'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Jewelry 2 -->
+<div class="card" data-category="jewelry">
+    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500"
+         alt="Pendant Necklace">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Pendant Necklace"
+    onclick="toggleWishlist(this, 'Pendant Necklace')">
+    ♡
+</button>
+         <h3>Pendant Necklace</h3>
+    <p>Price: ₹1,499</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Pendant Necklace', 1499)">
+        Add to Cart
+    </button>
+
+<button onclick="viewDetails(
+    'Pendant Necklace',
+    1499,
+    'A graceful pendant necklace designed to add elegance to your look.',
+    'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Jewelry 3 -->
+<div class="card" data-category="jewelry">
+    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500"
+         alt="Silver Bracelet">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Silver Bracelet"
+    onclick="toggleWishlist(this, 'Silver Bracelet')">
+    ♡
+</button>
+         <h3>Silver Bracelet</h3>
+    <p>Price: ₹799</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Silver Bracelet', 799)">
+        Add to Cart
+    </button>
+
+<button onclick="viewDetails(
+    'Silver Bracelet',
+    799,
+    'A stylish silver bracelet that adds a simple and elegant touch to your outfit.',
+    'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Jewelry 4 -->
+<div class="card" data-category="jewelry">
+    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500"
+         alt="Gold Ring">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Gold Ring"
+    onclick="toggleWishlist(this, 'Gold Ring')">
+    ♡
+</button>
+         <h3>Gold Ring</h3>
+    <p>Price: ₹1,299</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Gold Ring', 1299)">
+        Add to Cart
+    </button>
+
+<button onclick="viewDetails(
+    'Gold Ring',
+    1299,
+    'A beautiful gold ring with an elegant design, perfect for special occasions.',
+    'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 1 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500" alt="Hair Scrunchies">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Make-up Brushes"
+    onclick="toggleWishlist(this, 'Make-up Brushes')">
+    ♡
+</button>
+    <h3>Make-up Brushes</h3>
+    <p>Price: ₹299</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Silk Hair Scrunchies', 299)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Make-up Brushes',
+    299,
+    'Soft and elegantly designed for comfortable everyday styling.',
+    'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 2 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500" alt="Hair Claw">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Premium Blush"
+    onclick="toggleWishlist(this, 'Premium Blush')">
+    ♡
+</button>
+    <h3>Premium Blush</h3>
+    <p>Price: ₹249</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Premium Hair Claw', 249)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Premium Blush',
+    249,
+    'A stylish and durable blush for creating elegant everyday makeup look.',
+    'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 3 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=500" alt="Card Holder">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Card Holder"
+    onclick="toggleWishlist(this, 'Card Holder')">
+    ♡
+</button>
+    <h3>Card Holder</h3>
+    <p>Price: ₹499</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Card Holder', 499)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Card Holder',
+    499,
+    'A compact and stylish card holder to keep your essential cards organized.',
+    'https://images.unsplash.com/photo-1627123424574-724758594e93?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 4 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=500" alt="Passport Holder">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Painting"
+    onclick="toggleWishlist(this, 'Painting')">
+    ♡
+</button>
+    <h3>Painting</h3>
+    <p>Price: ₹599</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Passport Holder', 599)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Painting',
+    599,
+    'A practical and stylish painting portrays the beauty of a man clicking picture of his girl.',
+    'https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 5 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500" alt="Perfume">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Chanel Perfume Bottle"
+    onclick="toggleWishlist(this, 'Chanel Perfume Bottle')">
+    ♡
+</button>
+    <h3>Chanel Perfume Bottle</h3>
+    <p>Price: ₹399</p>
+    
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Travel Perfume Bottle', 399)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Chanel Perfume Bottle',
+    399,
+    'A compact and convenient perfume bottle, perfect for carrying your favourite fragrance while travelling.',
+    'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 6 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=500" alt="Silk Scarf">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Silk Scarf"
+    onclick="toggleWishlist(this, 'Silk Scarf')">
+    ♡
+</button>
+    <h3>Silk Scarf</h3>
+    <p>Price: ₹699</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Silk Scarf', 699)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Silk Scarf',
+    699,
+    'A beautiful and soft silk scarf that adds elegance and style to your outfit.',
+    'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 7 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500" alt="Bottle">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Insulated Bottle"
+    onclick="toggleWishlist(this, 'Insulated Bottle')">
+    ♡
+</button>
+    <h3>Insulated Bottle</h3>
+    <p>Price: ₹899</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Insulated Bottle', 899)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Insulated Bottle',
+    899,
+    'A durable insulated bottle designed to keep your beverages at the desired temperature while you travel or work.',
+    'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+<!-- Accessories 8 -->
+<div class="card" data-category="accessories">
+    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500" alt="Compact Mirror">
+    <button class="wishlist-heart"
+    type="button"
+    data-product="Sunscreen"
+    onclick="toggleWishlist(this, 'Sunscreen')">
+    ♡
+</button>
+    <h3>Sunscreen</h3>
+    <p>Price: ₹349</p>
+
+<p class="product-discount">10% OFF</p>
+
+    <button onclick="addToCart('Compact Mirror', 349)">Add to Cart</button>
+
+<button onclick="viewDetails(
+    'Sunscreen',
+    349,
+    'A stylish and compact sunscreen that is easy to carry in your handbag for quick touch-ups anytime.',
+    'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500'
+)">
+    View Details
+</button>
+
+</div>
+
+        </div>
+
+<section class="shopping-benefits">
+    <div class="benefits-heading">
+        <span>THE CODEALPHA EXPERIENCE</span>
+        <h2>Why Shop With Us?</h2>
+        <p>We make every shopping experience special.</p>
+    </div>
+
+    <div class="benefits-container">
+        <div class="benefit-card">
+            <div class="benefit-icon">🚚</div>
+            <h3>Free Delivery</h3>
+            <p>Enjoy convenient delivery on eligible orders.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">🔒</div>
+            <h3>Secure Shopping</h3>
+            <p>Shop with confidence and peace of mind.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">💎</div>
+            <h3>Quality Products</h3>
+            <p>Discover products selected for everyday needs.</p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="benefit-icon">💬</div>
+            <h3>Customer Support</h3>
+            <p>We're here to help with your shopping queries.</p>
+        </div>
+    </div>
+</section>
+
+<section class="customer-reviews">
+
+    <div class="review-heading">
+        <span>HAPPY SHOPPERS</span>
+        <h2>What People Say About Us</h2>
+        <p>A great shopping experience starts with happy customers.</p>
+    </div>
+
+    <div class="review-container">
+
+        <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Beautiful products and a smooth shopping experience. Loved the website!"</p>
+            <h3>Priya S.</h3>
+            <span>Happy Shopper</span>
+        </div>
+
+        <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>"Easy to explore, attractive design and a simple shopping process."</p>
+            <h3>Rahul P.</h3>
+            <span>Happy Shopper</span>
+        </div>
+
+        <div class="review-card">
+            <div class="review-stars">★★★★☆</div>
+            <p>"A lovely collection and a clean, user-friendly shopping website."</p>
+            <h3>Ananya D.</h3>
+            <span>Happy Shopper</span>
+        </div>
+
+    </div>
+</section>
+
+<section class="newsletter-section">
+    <div class="newsletter-content">
+        <span>STAY CONNECTED</span>
+        <h2>Get the Latest Updates!</h2>
+        <p>Subscribe to discover new arrivals, exclusive offers and exciting updates.</p>
+
+        <div class="newsletter-form">
+            <input
+                type="email"
+                id="newsletter-email"
+                placeholder="Enter your email address">
+            <button onclick="subscribeNewsletter()">Subscribe →</button>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+<footer class="premium-footer">
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>CodeAlpha <span>Shoppy.</span></h2>
+            <p>Your style. Your choice. Your shopping destination.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>My Shopping</h3>
+            <a href="cart.html">My Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="login.html">My Account</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Help</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 CodeAlpha Shoppy. All Rights Reserved.</p>
+        <p>Designed with ♥ for a better shopping experience.</p>
+    </div>
+</footer>
+
+<button id="back-to-top" onclick="scrollToTop()" title="Back to Top">
+    ↑
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
