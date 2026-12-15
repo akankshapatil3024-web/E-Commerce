@@ -28,16 +28,64 @@
 
     <main>
         <h2>My Shopping Cart</h2>
-
+<section class="cart-hero">
+    <p class="cart-tagline">YOUR SHOPPING JOURNEY</p>
+    <h2>Shopping Cart <span>♡</span></h2>
+    <p>Thoughtfully selected. Ready to be yours.</p>
+</section>
         <div id="cart-items">
             Your cart is empty.
         </div>
 
-        <h3>Total: <span id="total">₹0.00</span></h3>
-        <p id="order-summary">Total Items: 0</p>
+        
+<div id="order-success" class="order-success">
+    <div class="success-icon">✓</div>
+    <h2>Order Placed Successfully!</h2>
+    <p>Thank you for shopping with CodeAlpha Shoppy.</p>
+    <p>Your shopping journey means a lot to us.</p>
 
-        <button onclick="clearCart()">Clear Cart</button>
-        <button onclick="checkout()">Proceed to Checkout</button>
+<div class="success-details">
+    <span>✦</span>
+    <p>Thank you for choosing CodeAlpha Shoppy.</p>
+    <span>✦</span>
+</div>
+
+    <a href="products.html">Continue Shopping →</a>
+</div>
+
+<div class="cart-summary">
+
+    <p class="summary-tagline">YOUR ORDER DETAILS</p>
+
+    <h2>Order Summary</h2>
+
+    <div class="summary-line">
+        <span>Total Items</span>
+        <span id="order-summary">Total Items: 0</span>
+    </div>
+
+<div class="summary-savings">
+    <span>🎉 You Save</span>
+    <span id="savings">₹0.00</span>
+</div>
+
+    <div class="summary-total">
+        <span>Total Amount</span>
+        <span id="total">₹0.00</span>
+    </div>
+
+    <div class="cart-actions">
+        <button class="clear-cart-btn" onclick="clearCart()">
+            Clear Cart
+        </button>
+
+        <button class="checkout-btn" onclick="checkout()">
+            Proceed to Checkout →
+        </button>
+    </div>
+
+</div>
+
     </main>
 
     <script src="script.js"></script>

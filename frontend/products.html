@@ -130,11 +130,10 @@
                 <button onclick="addToCart('Wireless Headphones', 1499)">
     Add to Cart
 </button>
-
 <button onclick="viewDetails(
     'Wireless Headphones',
     1499,
-    'High-quality wireless headphones with clear sound.',
+    'High-quality wireless headphones with clear sound and comfortable ear cushions.',
     'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'
 )">
     View Details
@@ -925,5 +924,39 @@
 </button>
 
 <script src="script.js"></script>
+<div id="product-modal" class="product-modal">
+
+    <div class="modal-content">
+<span class="close-modal" onclick="closeProductModal()">&times;</span>
+
+<img id="modal-image" src="" alt="Product">
+
+<h2 id="modal-name"></h2>
+
+<p id="modal-description"></p>
+
+<p>
+    Original Price: <del id="modal-original-price"></del>
+</p>
+
+<p id="modal-discount"></p>
+
+<h3 id="modal-price"></h3>
+
+<div class="quantity-controls">
+    <button onclick="changeModalQuantity(-1)">−</button>
+
+    <span id="modal-quantity">1</span>
+
+    <button onclick="changeModalQuantity(1)">+</button>
+</div>
+
+<button onclick="addModalToCart()">Add to Cart</button>
+
+        <button onclick="closeProductModal()">Close</button>
+
+    </div>
+
+</div>
 </body>
 </html>

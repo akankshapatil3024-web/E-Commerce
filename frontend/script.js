@@ -1,4 +1,6 @@
-
+let modalProductName = "";
+let modalProductPrice = 0;
+let modalProductQuantity = 1;
 // Load previously saved cart data
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
@@ -28,20 +30,34 @@ function migrateWishlist() {
 
     localStorage.setItem("wishlist", JSON.stringify(wishlist));
 }
+
+
 function addToCart(name, price) {
 
-    let discountedPrice = price * 0.90;
+    let existingProduct = cart.find(function(product) {
+        return product.name === name;
+    });
 
-    let product = {
-        name: name,
-        price: discountedPrice
-    };
+    if (existingProduct) {
 
-    cart.push(product);
+        existingProduct.quantity = (existingProduct.quantity || 1) + 1;
+
+    } else {
+
+        let discountedPrice = price * 0.90;
+
+        let product = {
+            name: name,
+            originalPrice: price,
+            price: discountedPrice,
+            quantity: 1
+        };
+
+        cart.push(product);
+    }
 
     updateCart();
 }
-
 
 function updateCart() {
 
@@ -51,22 +67,44 @@ function updateCart() {
     let orderSummary = document.getElementById("order-summary");
 
     let sum = 0;
+let totalQuantity = 0;
+let totalSavings = 0;
 
     cart.forEach(function(product) {
-        sum += Number(product.price);
+        let quantity = product.quantity || 1;
+
+        sum += Number(product.price) * quantity;
+
+totalQuantity += quantity;
+
+let originalPrice = Number(
+    product.originalPrice || product.price
+);
+
+totalSavings +=
+    (originalPrice - Number(product.price)) * quantity;
+    if (total) {
+    total.innerText = "₹" + sum.toFixed(2);
+}
+let savings = document.getElementById("savings");
+
+if (savings) {
+    savings.innerText = "₹" + totalSavings.toFixed(2);
+}
+
     });
 
-    // Update cart count wherever it exists
+    // Update cart count
     if (cartCount) {
-        cartCount.innerText = cart.length;
+        cartCount.innerText = totalQuantity;
     }
 
-    // Update total wherever it exists
+    // Update total price
     if (total) {
         total.innerText = "₹" + sum.toFixed(2);
     }
 
-    // Update cart items only on pages containing the cart
+    // Update cart items
     if (cartItems) {
 
         cartItems.innerHTML = "";
@@ -77,13 +115,29 @@ function updateCart() {
 
             cart.forEach(function(product, index) {
 
+                let quantity = product.quantity || 1;
+                let itemTotal = Number(product.price) * quantity;
+
                 cartItems.innerHTML += `
-                    <p>
-                        ${product.name} - ₹${Number(product.price).toFixed(2)}
+                    <div class="cart-product">
+                        <h3>${product.name}</h3>
+
+                        <p>Price: ₹${Number(product.price).toFixed(2)}</p>
+
+                        <div class="quantity-controls">
+                            <button onclick="decreaseQuantity(${index})">−</button>
+
+                            <span>${quantity}</span>
+
+                            <button onclick="increaseQuantity(${index})">+</button>
+                        </div>
+
+                        <p>Subtotal: ₹${itemTotal.toFixed(2)}</p>
+
                         <button onclick="removeItem(${index})">
                             Remove
                         </button>
-                    </p>
+                    </div>
                 `;
 
             });
@@ -91,12 +145,11 @@ function updateCart() {
     }
 
     if (orderSummary) {
-        orderSummary.innerText = "Total Items: " + cart.length;
+        orderSummary.innerText = "Total Items: " + totalQuantity;
     }
 
     localStorage.setItem("cart", JSON.stringify(cart));
 }
-
 
 function removeItem(index) {
 
@@ -110,24 +163,91 @@ updateCart();
 
 
 function checkout() {
+
     if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
     }
 
+    let totalAmount = 0;
+    let totalSavings = 0;
+    let totalItems = 0;
+
+    cart.forEach(function(product) {
+
+        let quantity = product.quantity || 1;
+
+        totalAmount += Number(product.price) * quantity;
+
+        let originalPrice = Number(
+            product.originalPrice || product.price
+        );
+
+        totalSavings +=
+            (originalPrice - Number(product.price)) * quantity;
+
+        totalItems += quantity;
+
+    });
+
     let confirmOrder = confirm(
+        "ORDER SUMMARY\n\n" +
+        "Total Items: " + totalItems + "\n" +
+        "Total Amount: ₹" + totalAmount.toFixed(2) + "\n" +
+        "You Saved: ₹" + totalSavings.toFixed(2) + "\n\n" +
         "Are you sure you want to place your order?"
     );
 
-    if (confirmOrder) {
-        alert("Congratulations! Your order has been placed successfully!");
+   
+if (confirmOrder) {
 
-        cart = [];
-        updateCart();
+    let successSection = document.getElementById("order-success");
+
+    if (successSection) {
+        successSection.style.display = "block";
     }
+
+    let cartItems = document.getElementById("cart-items");
+    let cartSummary = document.querySelector(".cart-summary");
+    let cartHero = document.querySelector(".cart-hero");
+
+    if (cartItems) cartItems.style.display = "none";
+    if (cartSummary) cartSummary.style.display = "none";
+    if (cartHero) cartHero.style.display = "none";
+
+    cart = [];
+
+    updateCart();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
 }
 
+// Increase product quantity
+function increaseQuantity(index) {
 
+    cart[index].quantity = (cart[index].quantity || 1) + 1;
+
+    updateCart();
+}
+// Decrease product quantity
+function decreaseQuantity(index) {
+
+    if (cart[index].quantity > 1) {
+
+        cart[index].quantity--;
+
+    } else {
+
+        cart[index].quantity = 1;
+
+    }
+
+    updateCart();
+}
 // Apply search and category filters
 function applyFilters() {
 
@@ -291,10 +411,20 @@ let discountedPrice = price * 0.90;
 // Clear all products from cart 
 function clearCart() {
 
-    if (cart.length === 0) {
-        alert("Your cart is already empty!");
-        return;
-    }
+   if (cart.length === 0) {
+
+    cartItems.innerHTML = `
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Your Cart is Empty</h2>
+            <p>Looks like you haven't added anything to your cart yet.</p>
+            <a href="products.html" class="shop-now-btn">
+                Explore Products
+            </a>
+        </div>
+    `;
+
+}
 
     let confirmClear = confirm("Are you sure you want to clear your cart?");
 
@@ -492,5 +622,158 @@ function scrollToTop() {
     window.scrollTo({
         top: 0,
         behavior: "smooth"
+    });
+}
+function viewDetails(name, price, description, image) {
+
+    modalProductName = name;
+    modalProductPrice = price;
+    modalProductQuantity = 1;
+
+    document.getElementById("modal-name").innerText = name;
+    document.getElementById("modal-description").innerText = description;
+    document.getElementById("modal-image").src = image;
+    document.getElementById("modal-image").alt = name;
+
+    let discount = price * 0.10;
+
+    document.getElementById("modal-original-price").innerText =
+        "₹" + price.toFixed(2);
+
+    document.getElementById("modal-discount").innerText =
+        "10% OFF - You Save ₹" + discount.toFixed(2);
+
+    document.getElementById("modal-price").innerText =
+        "Final Price: ₹" + (price - discount).toFixed(2);
+
+    document.getElementById("modal-quantity").innerText = 1;
+
+    document.getElementById("product-modal").style.display = "flex";
+}
+function changeModalQuantity(change) {
+
+    modalProductQuantity += change;
+
+    if (modalProductQuantity < 1) {
+        modalProductQuantity = 1;
+    }
+
+    document.getElementById("modal-quantity").innerText =
+        modalProductQuantity;
+}
+
+function addModalToCart() {
+
+    for (let i = 0; i < modalProductQuantity; i++) {
+        addToCart(modalProductName, modalProductPrice);
+    }
+
+    closeProductModal();
+}
+function closeProductModal() {
+    let modal = document.getElementById("product-modal");
+
+    if (modal) {
+        modal.style.display = "none";
+    }
+}
+
+// CONTACT FORM
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !message) {
+            alert("Please fill in all the fields.");
+            return;
+        }
+
+        alert("Thank you, " + name + "! Your message has been received.");
+
+        contactForm.reset();
+    });
+}
+
+// SHOW / HIDE LOGIN PASSWORD
+
+const togglePassword = document.getElementById("toggle-password");
+const loginPassword = document.getElementById("login-password");
+
+if (togglePassword && loginPassword) {
+
+    togglePassword.addEventListener("click", function() {
+
+        if (loginPassword.type === "password") {
+            loginPassword.type = "text";
+            togglePassword.innerText = "Hide";
+        } else {
+            loginPassword.type = "password";
+            togglePassword.innerText = "Show";
+        }
+
+    });
+
+}
+// SHOW / HIDE REGISTER PASSWORDS
+const registerToggles = document.querySelectorAll(".register-toggle");
+
+registerToggles.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        const targetId = button.getAttribute("data-target");
+        const passwordField = document.getElementById(targetId);
+
+        if (passwordField.type === "password") {
+            passwordField.type = "text";
+            button.innerText = "Hide";
+        } else {
+            passwordField.type = "password";
+            button.innerText = "Show";
+        }
+    });
+});
+// REGISTER FORM VALIDATION
+const registerForm = document.getElementById("register-form");
+
+if (registerForm) {
+    registerForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        alert("Registration successful! Welcome to CodeAlpha Shoppy.");
+
+        registerForm.reset();
+    });
+}
+// LOGIN FORM VALIDATION
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        if (email === "" || password === "") {
+            alert("Please enter your email and password.");
+            return;
+        }
+
+        alert("Login form submitted successfully!");
+        loginForm.reset();
     });
 }
